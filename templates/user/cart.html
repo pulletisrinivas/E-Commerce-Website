@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | SmartCart</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons (IMPORTANT) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="bg-light">
+
+<!-- BACK BUTTON -->
+<a href="javascript:history.back()" class="global-back-btn">
+    <i class="bi bi-arrow-left"></i>
+</a>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4 fw-bold">🛒 Your Shopping Cart</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if not cart %}
+
+        <!-- EMPTY CART -->
+        <div class="text-center p-5 bg-white rounded shadow-sm">
+            <h4>Your cart is empty 😢</h4>
+            <p class="text-muted">Add some products to get started</p>
+
+            <a href="/user/products" class="btn btn-primary icon-btn mt-3">
+                <i class="bi bi-cart"></i> Shop Now
+            </a>
+        </div>
+
+    {% else %}
+
+    <div class="row">
+
+        <!-- CART ITEMS -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    {% for pid, item in cart.items() %}
+                    <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+
+                        <!-- LEFT SIDE -->
+                        <div class="d-flex align-items-center">
+
+                            <img src="/static/uploads/product_images/{{ item.image }}" 
+                                 width="80" class="me-3 rounded">
+
+                            <div>
+                                <h5 class="mb-1">{{ item.name }}</h5>
+                                <p class="text-muted mb-1">₹{{ item.price }}</p>
+
+                                <!-- QUANTITY -->
+                                <div class="d-flex align-items-center gap-2">
+
+                                    <a href="/user/cart/decrease/{{ pid }}" 
+                                       class="btn btn-sm btn-outline icon-btn">
+                                        <i class="bi bi-dash"></i>
+                                    </a>
+
+                                    <span class="fw-bold">{{ item.quantity }}</span>
+
+                                    <a href="/user/cart/increase/{{ pid }}" 
+                                       class="btn btn-sm btn-outline icon-btn">
+                                        <i class="bi bi-plus"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT SIDE -->
+                        <div class="text-end">
+
+                            <h6 class="fw-bold">₹{{ item.price * item.quantity }}</h6>
+
+                            <a href="/user/cart/remove/{{ pid }}" 
+                               class="btn btn-sm btn-danger icon-btn mt-2">
+                                <i class="bi bi-trash"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- CONTINUE SHOPPING -->
+            <a href="/user/products" class="btn btn-outline-primary icon-btn mt-3">
+                <i class="bi bi-arrow-left"></i> Continue Shopping
+            </a>
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h5 class="mb-3 fw-bold">Order Summary</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Total Items</span>
+                        <span>{{ cart|length }}</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span class="text-success fw-bold">FREE</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>₹{{ grand_total }}</span>
+                    </div>
+
+                    <!-- CHECKOUT BUTTON -->
+                    <a href="/user/pay" class="btn btn-success w-100 mt-3 icon-btn">
+    <i class="bi bi-credit-card"></i>
+    Proceed to Checkout
+</a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

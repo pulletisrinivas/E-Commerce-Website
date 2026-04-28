@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | SmartCart</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand text-white fw-bold" href="/">🛒 SmartCart</a>
+
+        <div>
+            <a href="/user-dashboard" class="text-white me-3 nav-link-custom">
+                Dashboard
+            </a>
+
+            <a href="/user/products" class="text-white me-3 nav-link-custom">
+                Products
+            </a>
+
+            <a href="/user/cart" class="text-white me-3 nav-link-custom">
+                Cart
+            </a>
+
+            <a href="/user/my-orders" class="text-white me-3 nav-link-custom">
+                Orders
+            </a>
+
+            <a href="/user-profile" class="text-white me-3 nav-link-custom">
+                Profile
+            </a>
+
+            <a href="/user-logout" class="text-white nav-link-custom">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- BACK BUTTON -->
+<a href="javascript:history.back()" class="global-back-btn">
+    <i class="bi bi-arrow-left"></i>
+</a>
+
+<!-- HERO SECTION -->
+<section class="dashboard-hero">
+
+    <div class="hero-content text-center">
+
+        <h1 class="hero-title">
+            <i>🛒 Welcome back, {{ user_name }}!</i>
+        </h1>
+
+        <p class="hero-subtitle">
+            Discover amazing deals and shop your favourite products
+            anytime, anywhere.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/user/products" class="btn btn-warning hero-btn">
+                <i class="bi bi-bag"></i>
+                Shop Now
+            </a>
+
+            <a href="/user/my-orders" class="btn hero-orders-btn">
+    <i class="bi bi-box-seam"></i>
+    My Orders
+</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container mt-5">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <!-- PRODUCTS CARD -->
+        <div class="col-md-4">
+            <div class="card text-center p-4 h-100 dashboard-card">
+
+                <h5 class="fw-bold mb-2">
+                    Browse Products
+                </h5>
+
+                <p class="text-muted">
+                    Explore available items
+                </p>
+
+                <a href="/user/products" class="btn btn-primary icon-btn">
+                    <i class="bi bi-box"></i>
+                    View Products
+                </a>
+
+            </div>
+        </div>
+
+        <!-- ORDERS CARD -->
+        <div class="col-md-4">
+            <div class="card text-center p-4 h-100 dashboard-card">
+
+                <h5 class="fw-bold mb-2">
+                    Your Orders
+                </h5>
+
+                <p class="text-muted">
+                    Track your purchases
+                </p>
+
+                <a href="/user/my-orders" class="btn btn-success icon-btn">
+                    <i class="bi bi-bag-check"></i>
+                    View Orders
+                </a>
+
+            </div>
+        </div>
+
+        <!-- PROFILE CARD -->
+        <div class="col-md-4">
+            <div class="card text-center p-4 h-100 dashboard-card">
+
+                <h5 class="fw-bold mb-2">
+                    Account
+                </h5>
+
+                <p class="text-muted">
+                    Manage your profile
+                </p>
+
+                <a href="/user-profile" class="btn btn-warning icon-btn">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-5 py-3 text-center">
+    <p class="mb-0">
+        © 2026 SmartCart | User Panel
+    </p>
+</footer>
+
+</body>
+</html>

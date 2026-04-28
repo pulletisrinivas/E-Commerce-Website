@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | SmartCart</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand text-white fw-bold" href="/">🛒 SmartCart</a>
+
+        <div class="d-flex align-items-center">
+<a href="/user-dashboard" class="text-white me-3 nav-link-custom">
+    Dashboard
+</a>
+
+<a href="/user/products" class="text-white me-3 nav-link-custom">
+    Products
+</a>
+
+<a href="/user/cart" class="text-white me-3 nav-link-custom">
+    Cart
+</a>
+
+<a href="/user/my-orders" class="text-white me-3 nav-link-custom">
+    Orders
+</a>
+
+<a href="/user-profile" class="text-white me-3 nav-link-custom">
+    Profile
+</a>
+
+<a href="/user-logout" class="text-white nav-link-custom">
+    Logout
+</a>
+        </div>
+    </div>
+</nav>
+
+<!-- BACK BUTTON -->
+<a href="javascript:history.back()" class="global-back-btn">
+    <i class="bi bi-arrow-left"></i>
+</a>
+
+<!-- MAIN CONTENT -->
+<div class="container py-5">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card border-0 shadow-lg p-4 product-detail-card">
+
+        <div class="row align-items-center">
+
+            <!-- PRODUCT IMAGE -->
+            <div class="col-lg-5 text-center mb-4 mb-lg-0">
+                <img src="{{ url_for('static', filename='uploads/product_images/' + product.image) }}"
+                     class="product-detail-img-user img-fluid rounded">
+            </div>
+
+            <!-- PRODUCT DETAILS -->
+            <div class="col-lg-7">
+
+                <p class="text-muted mb-2">
+                    <i class="bi bi-tag"></i> {{ product.category }}
+                </p>
+
+                <h2 class="fw-bold mb-3 product-title-detail">
+                    {{ product.name }}
+                </h2>
+
+                <p class="product-description mb-4">
+                    {{ product.description }}
+                </p>
+
+                <h3 class="fw-bold text-primary mb-4">
+                    ₹{{ product.price }}
+                </h3>
+
+                <!-- ACTION BUTTONS -->
+                <div class="d-flex flex-wrap gap-3">
+
+                    <!-- Add to Cart -->
+                    <a href="/user/add-to-cart/{{ product.product_id }}"
+                       class="btn btn-success px-4 py-2 icon-btn">
+                        <i class="bi bi-cart-plus"></i> Add to Cart
+                    </a>
+
+                    <!-- Back -->
+                    <a href="/user/products"
+                       class="btn btn-outline-primary px-4 py-2 icon-btn">
+                        <i class="bi bi-arrow-left"></i> Back to Products
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-5 py-3 text-center">
+    <p class="mb-0">© 2026 SmartCart | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
